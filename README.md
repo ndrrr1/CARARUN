@@ -7,17 +7,17 @@
 | Ndaru Satria Tama | 5027251124 | 1–10 |
 | Donnavie Aulia | 5027251093 | 11–20 |
 
+Helper demo sudah disiapkan melalui `SIAPKAN-DEMO.cmd` sebelum rekaman.
 
+Command `cek*` dipakai untuk pemeriksaan. Command `rusak9` dan `rusak10` sengaja membuat gangguan; `pulih9` dan `pulih10` memperbaikinya. Timer pemulihan otomatis adalah lima menit pada node yang dirusak.
 
 ## 1. Pembagian subnet dengan VLSM
 
-**Tujuan soal:** membagi `192.217.0.0/16` untuk 17 LAN dan 16 link antar-router dengan ukuran minimum, kebutuhan terbesar lebih dahulu. Kebutuhan LAN adalah jumlah host pada soal **ditambah satu IP gateway**.
+**Tujuan soal:** membagi `192.217.0.0/16` untuk 17 LAN dan 16 link antar-router dengan ukuran minimum, kebutuhan terbesar lebih dahulu.
 
-**Kalimat demo:** “Kami memakai VLSM supaya setiap segmen memperoleh kapasitas sesuai kebutuhannya. Gateway memakai usable pertama, sedangkan endpoint link router memakai dua usable pada subnet /30.”
+Kebutuhan LAN adalah jumlah host pada soal **ditambah satu IP gateway**. Kolom kebutuhan menghitung host logis soal, bukan jumlah container yang dibuat.
 
-Contoh Garden: `14 host + 1 gateway = 15 usable`. `/28` hanya menyediakan 14 usable sehingga kurang. Dipilih `/27`, yang menyediakan 30 usable. Hasilnya network `192.217.4.0`, gateway `192.217.4.1`, broadcast `192.217.4.31`, dan sisa kapasitas 15 usable.
-
-Tunjukkan [tabel VLSM lengkap](VLSM-K12.csv) dan [pohon IP](assets/pohon-ip-k12.svg). SVG merupakan diagram perencanaan, bukan screenshot. Jalur yang dilingkari ialah **A09 → L13 → L03 → L06 → A13**, yaitu Dummy-Plug → Ritsuko → Asuka → Gendo → Shigeru → Armisael.
+### A. Tabel 17 LAN
 
 | ID | LAN | Network/prefix | Gateway | Broadcast | Kebutuhan | Sisa usable |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,52 +39,98 @@ Tunjukkan [tabel VLSM lengkap](VLSM-K12.csv) dan [pohon IP](assets/pohon-ip-k12.
 | A16 | Intel | 192.217.4.100/30 | 192.217.4.101 | 192.217.4.103 | 2 | 0 |
 | A17 | Cmd | 192.217.4.104/30 | 192.217.4.105 | 192.217.4.107 | 2 | 0 |
 
-Total blok teralokasi adalah 1.196 alamat, termasuk network dan broadcast semua subnet; sisa `/16` adalah 64.340 alamat. Link antar-router seluruhnya `/30`, berisi dua usable dan tanpa sisa usable.
+### B. Tabel 16 link antar-router
+
+Semua link menggunakan `/30`, dengan dua usable yang dipakai oleh kedua endpoint. Link point-to-point tidak memerlukan gateway ketiga.
+
+| ID | Link | Network/prefix | Endpoint 1 | Endpoint 2 | Broadcast | Terpakai | Sisa usable |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| L01 | Gendo–Yui | 192.217.4.108/30 | 192.217.4.109 | 192.217.4.110 | 192.217.4.111 | 2 | 0 |
+| L02 | Gendo–Hikari | 192.217.4.112/30 | 192.217.4.113 | 192.217.4.114 | 192.217.4.115 | 2 | 0 |
+| L03 | Gendo–Asuka | 192.217.4.116/30 | 192.217.4.117 | 192.217.4.118 | 192.217.4.119 | 2 | 0 |
+| L04 | Gendo–Kaji | 192.217.4.120/30 | 192.217.4.121 | 192.217.4.122 | 192.217.4.123 | 2 | 0 |
+| L05 | Gendo–Misato | 192.217.4.124/30 | 192.217.4.125 | 192.217.4.126 | 192.217.4.127 | 2 | 0 |
+| L06 | Gendo–Shigeru | 192.217.4.128/30 | 192.217.4.129 | 192.217.4.130 | 192.217.4.131 | 2 | 0 |
+| L07 | Gendo–Fuyutsuki | 192.217.4.132/30 | 192.217.4.133 | 192.217.4.134 | 192.217.4.135 | 2 | 0 |
+| L08 | Yui–Rei | 192.217.4.136/30 | 192.217.4.137 | 192.217.4.138 | 192.217.4.139 | 2 | 0 |
+| L09 | Yui–Mari | 192.217.4.140/30 | 192.217.4.141 | 192.217.4.142 | 192.217.4.143 | 2 | 0 |
+| L10 | Yui–Shinji | 192.217.4.144/30 | 192.217.4.145 | 192.217.4.146 | 192.217.4.147 | 2 | 0 |
+| L11 | Hikari–Kaworu | 192.217.4.148/30 | 192.217.4.149 | 192.217.4.150 | 192.217.4.151 | 2 | 0 |
+| L12 | Asuka–Kensuke | 192.217.4.152/30 | 192.217.4.153 | 192.217.4.154 | 192.217.4.155 | 2 | 0 |
+| L13 | Asuka–Ritsuko | 192.217.4.156/30 | 192.217.4.157 | 192.217.4.158 | 192.217.4.159 | 2 | 0 |
+| L14 | Shigeru–Makoto | 192.217.4.160/30 | 192.217.4.161 | 192.217.4.162 | 192.217.4.163 | 2 | 0 |
+| L15 | Fuyutsuki–Maya | 192.217.4.164/30 | 192.217.4.165 | 192.217.4.166 | 192.217.4.167 | 2 | 0 |
+| L16 | Fuyutsuki–Toji | 192.217.4.168/30 | 192.217.4.169 | 192.217.4.170 | 192.217.4.171 | 2 | 0 |
+
+### C. Contoh perhitungan Garden
+
+```text
+Kebutuhan = 14 host + 1 gateway = 15 usable
+
+/28 menyediakan 2^4 − 2 = 14 usable → tidak cukup
+/27 menyediakan 2^5 − 2 = 30 usable → cukup
+
+Network   : 192.217.4.0/27
+Gateway   : 192.217.4.1
+Broadcast : 192.217.4.31
+Sisa      : 30 − 15 = 15 usable
+```
+
+### D. Pohon IP dan jalur Dummy-Plug–Armisael
+
+Tampilkan gambar `assets/pohon-ip-k12.svg` dari paket demo.
+
+```text
+Dummy-Plug → Ritsuko → Asuka → Gendo → Shigeru → Armisael
+
+A09 → L13 → L03 → L06 → A13
+
+192.217.4.48/29
+192.217.4.156/30
+192.217.4.116/30
+192.217.4.128/30
+192.217.4.80/29
+```
+
+Kelima subnet tersebut dilingkari pada gambar pohon IP.
 
 ## 2. IP router dan IPv4 forwarding
 
 **Tujuan soal:** seluruh interface router memiliki alamat sesuai VLSM dan router dapat meneruskan paket. Hanya Gendo menuju NAT1 yang memperoleh IP melalui DHCP.
 
-**Penjelasan konfigurasi:** action `network` pada script node menulis `/etc/network/interfaces`, menerapkan IP interface, mengaktifkan loopback, dan mengatur `net.ipv4.ip_forward=1` pada 17 router. Di Gendo, `eth8` adalah WAN DHCP dan `eth7` adalah LAN Tokyo3-Core. Semua alamat internal statis.
+**Console: setiap router, satu per satu.**
 
-**Console: setiap router**, bukan host. Untuk demo singkat tunjukkan Gendo, lalu Shigeru/Yui; bila diminta bukti lengkap jalankan pada seluruh 17 router.
+Gendo, Yui, Hikari, Asuka, Kaji, Misato, Shigeru, Fuyutsuki, Rei, Mari, Shinji, Kaworu, Kensuke, Ritsuko, Makoto, Maya, dan Toji.
 
 ```sh
 sh /root/demo-k12/demo.sh cek2
 ```
 
-Command mentah yang dijalankan:
+Helper menampilkan alamat, nilai forwarding, dan ping ke peer router pada node tersebut. Pemeriksaan seluruh router mencakup 16 link yang diuji dua arah.
+
+### Contoh command mentah pada Gendo
 
 ```sh
 ip -br -4 addr
 cat /proc/sys/net/ipv4/ip_forward
-
-# Gendo → Yui, lalu cek arah sebaliknya pada console Yui.
 ping -c 2 -W 2 -I eth0 192.217.4.110
 ```
 
-Pada Yui:
+### Arah sebaliknya pada Yui
 
 ```sh
+ip -br -4 addr
+cat /proc/sys/net/ipv4/ip_forward
 ping -c 2 -W 2 -I eth0 192.217.4.109
 ```
 
-| Output | Penjelasan saat demo |
-| --- | --- |
-| Gendo `eth0 192.217.4.109/30` | IP link menuju Yui. Yui memakai `192.217.4.110/30`. |
-| Gendo `eth7 192.217.4.105/30` | Gateway LAN Tokyo3-Core. |
-| Gendo `eth8 <IP DHCP>/24` | Alamat WAN dapat berubah; jangan mengharuskan IP sama dengan sesi sebelumnya. |
-| `1` dari `ip_forward` | Paket dapat diteruskan antar-interface. |
-| `2 packets transmitted, 2 received, 0% packet loss` | Dua endpoint link saling terjangkau. |
-| State interface `UNKNOWN` pada container | State operasional virtual tidak selalu dilaporkan sebagai UP; nilai IP, link, dan hasil ping menjadi pemeriksaan utama. |
-
-Ada 16 link router; pemeriksaan pada kedua ujung berarti 32 pemeriksaan endpoint. Helper memakai nomor interface yang dibaca dari kabel project ketika persiapan dijalankan.
+Nilai forwarding yang diharapkan adalah `1`, dengan balasan ping dari setiap peer.
 
 ## 3. Routing statis dan ringkasan CIDR
 
 **Tujuan soal:** semua subnet saling terhubung dengan routing statis yang diringkas tepat. Router selain Gendo mempunyai satu default route ke induknya dan rute spesifik ke subnet di bawahnya.
 
-**Penjelasan konfigurasi:** action `routes` memakai `ip route replace`, sehingga pengulangan tidak membuat rute yang sama bertumpuk. Connected route dibuat kernel. Gendo mempertahankan default route NAT1 dari DHCP.
+### A. Pengujian lintas cabang
 
 **Console: Armisael.**
 
@@ -92,7 +138,7 @@ Ada 16 link router; pemeriksaan pada kedua ujung berarti 32 pemeriksaan endpoint
 sh /root/demo-k12/demo.sh cek3
 ```
 
-Setara dengan:
+Isi pemeriksaannya:
 
 ```sh
 ping -c 2 -W 2 192.217.4.74
@@ -100,50 +146,52 @@ ping -c 2 -W 2 192.217.3.130
 ping -c 2 -W 2 192.217.2.2
 ```
 
-Ketiga target adalah **Lilith, Sachiel, dan Comm-Net**. `0% packet loss` pada ketiganya menunjukkan paket mencapai cabang berbeda dan balasannya dapat kembali.
+Targetnya adalah Lilith, Sachiel, dan Comm-Net.
 
-**Console: Gendo**, lalu **Shigeru** untuk membandingkan tabel rute:
+### B. Tabel rute
+
+**Console: Gendo**, lalu **Shigeru**:
 
 ```sh
 sh /root/demo-k12/demo.sh rute
 ```
 
-| Contoh output | Penjelasan |
-| --- | --- |
-| Gendo: `192.217.4.80/28 via 192.217.4.130 dev eth5` | Ringkasan Monolith `/29` dan Radar `/29` menuju Shigeru. |
-| Gendo: `192.217.4.136/29 via 192.217.4.110 dev eth0` | Ringkasan link Yui–Rei dan Yui–Mari. |
-| Gendo: `192.217.4.152/29 via 192.217.4.118 dev eth2` | Ringkasan link Asuka–Kensuke dan Asuka–Ritsuko. |
-| Shigeru: `default via 192.217.4.129 dev eth0` | Tujuan di luar cabangnya dikirim ke Gendo. |
-| Shigeru: `192.217.4.88/29 via 192.217.4.162 dev eth2` | LAN Radar berada di bawah Makoto. |
-| `proto kernel scope link` | Jaringan langsung terhubung, bukan static route tambahan. |
+Isi pemeriksaannya:
 
-Gendo mempunyai 22 static route cabang, di luar default dan connected route. Lihat [rute lengkap](RUTE-STATIS.md) jika penguji meminta router lain. Ringkasan hanya dibuat untuk blok yang bersebelahan, tepat membentuk CIDR, dan mempunyai next hop sama.
+```sh
+ip -4 route
+ip -4 rule
+```
+
+### C. Ringkasan yang ditunjukkan pada Gendo
+
+| Subnet asal | Ringkasan | Next hop |
+| --- | --- | --- |
+| Monolith 192.217.4.80/29 + Radar 192.217.4.88/29 | 192.217.4.80/28 | 192.217.4.130 |
+| L08 192.217.4.136/30 + L09 192.217.4.140/30 | 192.217.4.136/29 | 192.217.4.110 |
+| L12 192.217.4.152/30 + L13 192.217.4.156/30 | 192.217.4.152/29 | 192.217.4.118 |
 
 ## 4. Akses internet, DNS, dan NAT dinamis
 
-**Tujuan soal:** seluruh prefix internal dapat mengakses internet melalui satu pintu, tanpa perlu mengubah rule ketika IP WAN DHCP berganti. Antar-LAN tetap memakai source asli.
+**Tujuan soal:** seluruh prefix internal dapat mengakses internet melalui Gendo tanpa mengubah rule ketika IP WAN DHCP berganti. Antar-LAN tetap memakai source asli.
 
-**Penjelasan konfigurasi:** di Gendo digunakan rule berikut:
+### A. Pengujian internet dan DNS
 
-```sh
-iptables -t nat -A POSTROUTING -s 192.217.0.0/16 -o eth8 -j MASQUERADE
-```
-
-Script memasang rule hanya jika rule yang sama belum ada. `-s` membatasi sumber internal dan `-o eth8` membatasi penerjemahan ke interface WAN. Paket antar-LAN keluar melalui interface internal, sehingga tidak cocok dengan rule ini. MASQUERADE mengambil alamat aktif pada interface WAN secara dinamis.
-
-**Console: Armisael**, lalu ulangi di **Lilith**:
+**Console: Armisael**, lalu **Lilith**:
 
 ```sh
 sh /root/demo-k12/demo.sh cek4
 ```
 
-Command mentah:
+Isi pemeriksaannya:
 
 ```sh
+cat /etc/resolv.conf
 ping -c 2 -W 2 8.8.8.8
 ping -c 2 -W 2 deb.debian.org
-cat /etc/resolv.conf
 ```
+
+### B. Pemeriksaan NAT dan counter
 
 **Console: Gendo**, setelah ping dari host:
 
@@ -151,20 +199,24 @@ cat /etc/resolv.conf
 sh /root/demo-k12/demo.sh cek4
 ```
 
-| Output | Penjelasan |
-| --- | --- |
-| Ping `8.8.8.8` berhasil | Jalur routing, firewall, dan NAT untuk akses internet berfungsi. |
-| `PING deb.debian.org (<IP hasil resolusi>)` lalu ada balasan | Resolusi DNS dan konektivitas ke tujuan berhasil; IP domain dapat berbeda. |
-| Target `MASQUERADE`, sumber `192.217.0.0/16`, output `eth8` | Aturan NAT sesuai sumber dan arah keluar yang diminta. |
-| Kolom `pkts` dan `bytes` naik setelah trafik baru | Paket baru mengenai rule NAT. Counter NAT menghitung paket pertama aliran yang membentuk pemetaan, bukan setiap paket pada aliran established. |
+Command mentah pemeriksaan:
 
-Resolver paket ini adalah `192.168.122.1`, `1.1.1.1`, dan `8.8.8.8`. Jika ping IP berhasil tetapi nama domain gagal, periksa resolver dan jalur DNS sebelum menyimpulkan NAT rusak.
+```sh
+ip -br -4 addr
+ip -4 route show default
+iptables -t nat -S POSTROUTING
+iptables -t nat -nvL POSTROUTING --line-numbers
+```
+
+Rule yang dicari adalah MASQUERADE dengan sumber `192.217.0.0/16` dan interface keluar `eth8`.
+
+Pada tahap pemeriksaan ini, rule cukup dibaca; tidak perlu ditambahkan kembali menggunakan `-A`.
 
 ## 5. Firewall Gendo
 
 **Tujuan soal:** koneksi baru dari NAT1 dibatasi, sementara trafik internal, balasan koneksi, loopback, dan DHCP tetap diizinkan.
 
-**Penjelasan konfigurasi:** action `firewall` membentuk chain `GF_INPUT` dan `GF_FORWARD`, menghubungkannya ke chain utama, lalu menetapkan policy INPUT/FORWARD DROP dan OUTPUT ACCEPT. Aturan izin mendahului DROP terakhir.
+### A. Pemeriksaan aturan
 
 **Console: Gendo.**
 
@@ -172,25 +224,21 @@ Resolver paket ini adalah `192.168.122.1`, `1.1.1.1`, dan `8.8.8.8`. Jika ping I
 sh /root/demo-k12/demo.sh cek5
 ```
 
-Command mentah:
+Isi pemeriksaannya:
 
 ```sh
 iptables -S
 iptables -t nat -S
 ```
 
-| Baris yang dicari | Arti |
-| --- | --- |
-| `-P INPUT DROP` | Paket menuju Gendo yang tidak cocok dengan pengecualian dibuang. |
-| `-P FORWARD DROP` | Paket transit yang tidak diizinkan dibuang. |
-| `-P OUTPUT ACCEPT` | Trafik yang berasal dari Gendo diizinkan. |
-| `--ctstate ESTABLISHED,RELATED -j ACCEPT` | Balasan koneksi dan trafik terkait diterima. |
-| `-i lo -j ACCEPT` | Komunikasi loopback tetap berjalan. |
-| WAN UDP `--sport 67 --dport 68` | Balasan DHCP NAT1 untuk Gendo diizinkan. |
-| Internal `-s 192.217.0.0/16` menuju WAN | Host internal boleh memulai akses keluar. |
-| Internal menuju internal | Antar-LAN tetap boleh lewat. |
-| Internal menuju `GF_INPUT` | Host internal boleh mengakses Gendo sendiri. |
-| DROP terakhir | Trafik lain, termasuk koneksi baru dari WAN, tidak mendapat izin. |
+Periksa:
+
+- Policy INPUT dan FORWARD adalah DROP.
+- Balasan ESTABLISHED,RELATED diizinkan.
+- Loopback dan DHCP WAN tetap diizinkan.
+- Trafik internal menuju Gendo, antar-LAN, dan menuju internet diizinkan.
+
+### B. Pengujian koneksi yang tetap diizinkan
 
 **Console: Armisael.**
 
@@ -198,13 +246,21 @@ iptables -t nat -S
 sh /root/demo-k12/demo.sh cek5
 ```
 
-Ping Gendo `192.217.4.105`, Lilith `192.217.4.74`, dan `8.8.8.8` harus tetap berhasil. Ini membuktikan pengecualian internal dan koneksi keluar tetap berjalan; pengujian tersebut bukan uji koneksi masuk dari WAN. Untuk ketentuan WAN, tunjukkan arah interface, aturan izin, dan DROP pada tabel Gendo.
+Isi pemeriksaannya:
+
+```sh
+ping -c 2 -W 2 192.217.4.105
+ping -c 2 -W 2 192.217.4.74
+ping -c 2 -W 2 8.8.8.8
+```
+
+Ketiga target mewakili Gendo, antar-LAN, dan internet.
 
 ## 6. IP statis host dan ketahanan setelah restart
 
 **Tujuan soal:** seluruh 25 host mempunyai IP statis serta gateway yang benar, dan konfigurasi tetap aktif setelah restart.
 
-**Penjelasan konfigurasi:** IP host disimpan dalam `/etc/network/interfaces`. Script node mandiri ada di `/root/<nama>.sh`. Start command GNS3 membaca role dan menjalankan action `boot`, yang menerapkan ulang tahap konfigurasi tersimpan. Direktori `/root` harus persisten pada template; peluncur memeriksanya sebelum konfigurasi penuh.
+### A. Pemeriksaan sebelum restart
 
 **Console: Unit-01.**
 
@@ -212,7 +268,7 @@ Ping Gendo `192.217.4.105`, Lilith `192.217.4.74`, dan `8.8.8.8` harus tetap ber
 sh /root/demo-k12/demo.sh cek6
 ```
 
-Command mentah:
+Isi pemeriksaannya:
 
 ```sh
 ip -br -4 addr
@@ -221,17 +277,23 @@ ping -c 2 -W 2 192.217.4.65
 tail -n 3 /root/geofront-boot.log
 ```
 
-| Output Unit-01 | Arti |
-| --- | --- |
-| `eth0 ... 192.217.4.66/29` | IP statis Unit-01 dalam Cage. |
-| `default via 192.217.4.65 dev eth0` | Tujuan di luar Cage dikirim ke Misato. |
-| `192.217.4.64/29 ... scope link` | Jaringan Cage terhubung langsung. |
-| Ping gateway `0% packet loss` | Link host–gateway berfungsi. |
-| `BOOT OK: Unit-01 stage=6` | Script startup telah menyelesaikan konfigurasi tahap host. |
+### B. Restart melalui GNS3
 
-Untuk demo persistence, **Stop lalu Start Unit-01 saja melalui GNS3**, tunggu console siap, lalu ulangi command di atas. Jangan jalankan ulang action `network` sebelum membacanya, karena itu akan menutupi pengujian persistence. Router tetap menyala.
+Lakukan **Stop → Start Unit-01** melalui GNS3.
 
-### Referensi alamat seluruh host
+Router lain tetap menyala. Tunggu console Unit-01 siap, tanpa menjalankan ulang konfigurasi IP secara manual.
+
+### C. Pemeriksaan setelah restart
+
+**Console: Unit-01.**
+
+```sh
+sh /root/demo-k12/demo.sh cek6
+```
+
+Pastikan IP tetap `192.217.4.66/29`, default gateway tetap `192.217.4.65`, dan ping gateway berhasil.
+
+### D. Referensi alamat seluruh host
 
 | Host | IP/prefix | Gateway |
 | --- | --- | --- |
@@ -261,19 +323,17 @@ Untuk demo persistence, **Stop lalu Start Unit-01 saja melalui GNS3**, tunggu co
 | Spy | 192.217.4.102/30 | 192.217.4.101 |
 | Tokyo3-Core | 192.217.4.106/30 | 192.217.4.105 |
 
-Urutan host mengikuti gambar asli PDF soal. Medic-Bay memakai `192.217.3.194`, sedangkan Pen-Pen `192.217.3.195`; nomor port switch tidak mengubah urutan alokasi IP.
-
 ## 7. Listener MAGI dan pesan Lilith
 
-**Tujuan soal:** memasang `iptables` dan **`netcat-traditional`** lewat script tiga MAGI, lalu menerima pesan dari Lilith di empat layanan.
+**Tujuan soal:** memasang `iptables` dan `netcat-traditional` lewat script tiga MAGI, lalu menerima pesan Lilith pada empat layanan.
 
-**Penjelasan konfigurasi:** versi engine ini sudah memuat perbaikan traditional. Pada MAGI Debinet, script memeriksa paket Debian, memasang paket yang belum tersedia, dan memilih `nc.traditional` secara eksplisit. Supervisor mengulang listener agar dapat menerima koneksi berikutnya. Opsi `-q -1` pada penerima mencegah EOF stdin menghentikan penerimaan terlalu awal.
-
-| Penerima | IP | Port TCP |
+| Node | IP | Port TCP |
 | --- | --- | --- |
 | Magi-Casper | 192.217.4.58 | 5000 |
 | Magi-Balthasar | 192.217.4.59 | 5000, 5001 |
 | Magi-Melchior | 192.217.4.60 | 5000 |
+
+### A. Pengiriman empat pesan
 
 **Console: Lilith.**
 
@@ -281,22 +341,34 @@ Urutan host mengikuti gambar asli PDF soal. Medic-Bay memakai `192.217.3.194`, s
 sh /root/demo-k12/demo.sh kirim7
 ```
 
-Helper mengirim empat tag unik `DEMO_K12_<waktu>_<pid>-<penerima>-<port>` dan mencetak `nc_exit=0` untuk setiap pengiriman yang selesai. Tag yang baru dipakai perlu terlihat di penerima; keberhasilan koneksi saja belum membuktikan isi pesan diterima.
-
-Contoh command mentah satu pengiriman:
+Contoh command mentah untuk empat pengiriman:
 
 ```sh
 nc_binary=$(sh /root/lilith.sh client-bin) || exit 127
-printf '%s\n' 'DEMO_K12_CASPER_UJI_BARU' | "$nc_binary" -q 1 -w 5 192.217.4.58 5000
+tag="DEMO_K12_$(date +%Y%m%d-%H%M%S)_$$"
+
+printf '%s\n' "$tag-magi-casper-5000" |
+    "$nc_binary" -q 1 -w 5 192.217.4.58 5000
+
+printf '%s\n' "$tag-magi-balthasar-5000" |
+    "$nc_binary" -q 1 -w 5 192.217.4.59 5000
+
+printf '%s\n' "$tag-magi-melchior-5000" |
+    "$nc_binary" -q 1 -w 5 192.217.4.60 5000
+
+printf '%s\n' "$tag-magi-balthasar-5001" |
+    "$nc_binary" -q 1 -w 5 192.217.4.59 5001
 ```
 
-**Console: masing-masing MAGI**, setelah pengiriman:
+### B. Pemeriksaan paket, listener, dan pesan
+
+**Console: Magi-Casper, Magi-Balthasar, dan Magi-Melchior**, masing-masing setelah pengiriman:
 
 ```sh
 sh /root/demo-k12/demo.sh cek7
 ```
 
-Command mentah contoh Casper:
+### C. Command mentah pada Casper
 
 ```sh
 dpkg-query -W -f='${binary:Package}: ${Status}\n' iptables netcat-traditional
@@ -304,22 +376,28 @@ ss -ltnp
 tail -n 6 /root/listeners/magi-casper-5000.received.log
 ```
 
-| Output | Arti |
-| --- | --- |
-| `iptables: install ok installed` | Paket iptables terpasang. |
-| `netcat-traditional: install ok installed` | Paket yang diminta modul benar-benar terpasang. |
-| `LISTEN ... 0.0.0.0:5000 ... nc.traditional` | Program traditional sedang mendengarkan di port tersebut. |
-| Balthasar memiliki 5000 dan 5001 | Dua layanan aktif pada node yang sama. |
-| `/usr/bin/nc.traditional` dari `/proc/<pid>/exe` | Binary proses aktual adalah traditional. |
-| Tag baru Lilith tampil pada file `received.log` yang benar | Pesan mencapai penerima dan port yang dituju. |
+### D. Command mentah pada Balthasar
 
-Jika perlu mengaktifkan ulang layanan, command konfigurasi pada tiap MAGI ialah `sh /root/<nama>.sh services`. Ini me-restart listener milik layanan tersebut; untuk demo normal cukup gunakan command cek.
+```sh
+dpkg-query -W -f='${binary:Package}: ${Status}\n' iptables netcat-traditional
+ss -ltnp
+tail -n 6 /root/listeners/magi-balthasar-5000.received.log
+tail -n 6 /root/listeners/magi-balthasar-5001.received.log
+```
+
+### E. Command mentah pada Melchior
+
+```sh
+dpkg-query -W -f='${binary:Package}: ${Status}\n' iptables netcat-traditional
+ss -ltnp
+tail -n 6 /root/listeners/magi-melchior-5000.received.log
+```
+
+Cocokkan tag pesan baru pada penerima dengan tag yang dikirim Lilith.
 
 ## 8. Banner layanan normal dan port tertutup
 
 **Tujuan soal:** mengenali layanan normal Pen-Pen dan Tokyo3-Core, serta membedakan port aktif dengan port yang tidak melayani koneksi.
-
-**Penjelasan konfigurasi:** Pen-Pen melayani TCP 80; Tokyo3-Core TCP 80 dan 8080. Listener mengirim banner dari file yang sudah disiapkan, lalu supervisor menyiapkan koneksi berikutnya.
 
 **Console: Lilith.**
 
@@ -327,38 +405,60 @@ Jika perlu mengaktifkan ulang layanan, command konfigurasi pada tiap MAGI ialah 
 sh /root/demo-k12/demo.sh cek8
 ```
 
-| Tujuan | Balasan yang diharapkan |
-| --- | --- |
-| `192.217.3.195:80` | `Welcome to Pen-Pen` |
-| `192.217.4.106:80` | `Welcome to Tokyo3-Core` |
-| `192.217.4.106:8080` | `syifa imutz` |
-| Port 22 kedua node | `CLOSED_EXIT` bukan 0 dan `DURATION` singkat, biasanya 0–1 detik. |
-
-Command mentah contoh:
+### A. Command mentah untuk tiga banner
 
 ```sh
 nc_binary=$(sh /root/lilith.sh client-bin) || exit 127
+
 printf '\n' | "$nc_binary" -q 1 -w 5 192.217.3.195 80
+printf '\n' | "$nc_binary" -q 1 -w 5 192.217.4.106 80
 printf '\n' | "$nc_binary" -q 1 -w 5 192.217.4.106 8080
-"$nc_binary" -q 1 -w 5 192.217.3.195 22 < /dev/null
-echo "exit=$?"
 ```
 
-`LISTEN`/banner menandakan layanan aktif. `Connection refused` atau kegagalan segera pada port 22 menunjukkan koneksi ditolak segera; jika menunggu sampai timeout, gejalanya berbeda dan bisa disebabkan DROP atau gangguan jalur. Batas helper adalah kurang dari 4 detik dengan timeout koneksi 5 detik.
+| Tujuan | Banner |
+| --- | --- |
+| Pen-Pen port 80 | Welcome to Pen-Pen |
+| Tokyo3-Core port 80 | Welcome to Tokyo3-Core |
+| Tokyo3-Core port 8080 | syifa imutz |
+
+### B. Command mentah untuk port 22 kedua server
+
+```sh
+for address in 192.217.3.195 192.217.4.106; do
+    start=$(date +%s)
+
+    if "$nc_binary" -q 1 -w 5 "$address" 22 < /dev/null; then
+        rc=0
+    else
+        rc=$?
+    fi
+
+    end=$(date +%s)
+    echo "PORT22=$address CLOSED_EXIT=$rc DURATION=$((end-start))"
+done
+```
+
+Port 22 diharapkan gagal segera: exit bukan nol dan durasi singkat, bukan menunggu timeout penuh.
 
 ## 9. Gangguan routing Shigeru
 
-**Tujuan soal:** menemukan semua penyebab kerusakan routing dan membuktikan perbaikan melalui pengujian sebelum, saat rusak, dan setelah pulih.
+**Tujuan soal:** menemukan semua penyebab kerusakan routing dan membuktikan keadaan sebelum, saat rusak, serta setelah pulih.
 
 ### A. Kondisi awal
 
-**Console: Lilith**, kemudian **Shigeru**:
+**Console: Lilith.**
 
 ```sh
 sh /root/demo-k12/demo.sh cek9
 ```
 
-Pada Lilith, ping Armisael `192.217.4.83` berhasil. Pada Shigeru, forwarding bernilai 1, default menuju `192.217.4.129` di `eth0`, tidak ada blackhole Dogma, dan tidak ada rule priority 90 menuju table 100.
+Ping Armisael harus berhasil.
+
+**Console: Shigeru.**
+
+```sh
+sh /root/demo-k12/demo.sh cek9
+```
 
 ### B. Jalankan gangguan
 
@@ -369,30 +469,32 @@ sh /root/demo-k12/demo.sh rusak9
 sh /root/demo-k12/demo.sh cek9
 ```
 
-Helper menjalankan script `break_routing.sh` yang sama dengan soal dan memasang pemulihan otomatis lima menit. Tampilkan empat gejala berikut:
+Periksa empat perubahan:
 
-| Output rusak | Penyebab dan efek |
-| --- | --- |
-| `ip_forward=0` | Shigeru tidak meneruskan paket. |
-| `default via 192.217.4.162 dev eth2` | Default salah mengarah ke Makoto, bukan Gendo. |
-| `blackhole 192.217.4.72/29` | Trafik menuju subnet Dogma/Lilith sengaja dibuang. |
-| `90: ... iif eth1 lookup 100` dan `unreachable default` di table 100 | Trafik dari Monolith diputus oleh policy routing sebelum tabel main dipakai. |
+- Forwarding menjadi 0.
+- Default route salah menuju Makoto.
+- Blackhole subnet Dogma `192.217.4.72/29`.
+- Rule priority 90 menuju table 100 yang berisi unreachable default.
 
-**Console: Lilith**, ping harus gagal:
+### C. Pengujian saat rusak
 
-```sh
-sh /root/demo-k12/demo.sh cek9
-```
-
-**Console: Armisael**, gateway lokal masih harus membalas:
+**Console: Lilith.**
 
 ```sh
 sh /root/demo-k12/demo.sh cek9
 ```
 
-Kegagalan ping Lilith → Armisael dan keberhasilan Armisael → `192.217.4.81` menunjukkan link LAN lokal masih hidup; masalah ada pada penerusan/routing, bukan alamat host semata.
+Ping Armisael diharapkan gagal.
 
-### C. Pulihkan semua penyebab
+**Console: Armisael.**
+
+```sh
+sh /root/demo-k12/demo.sh cek9
+```
+
+Ping gateway lokal `192.217.4.81` harus tetap berhasil.
+
+### D. Pulihkan semua penyebab
 
 **Console: Shigeru.**
 
@@ -401,58 +503,81 @@ sh /root/demo-k12/demo.sh pulih9
 sh /root/demo-k12/demo.sh cek9
 ```
 
-Helper menghapus rule priority 90, membersihkan table 100 milik sabotase, menghapus blackhole Dogma, mengembalikan rute normal, dan mengaktifkan forwarding. Timer demo dibatalkan setelah perbaikan berhasil.
-
 Command pemeriksaan mentah:
 
 ```sh
 cat /proc/sys/net/ipv4/ip_forward
 ip -4 route
 ip -4 rule
-ip -4 route show table 100
+ip -4 route show table 100 2>/dev/null || true
 ```
 
-**Console: Lilith**, ulangi `cek9`; ping Armisael harus kembali berhasil. Mengaktifkan forwarding saja tidak memperbaiki tiga penyebab lain, jadi perbaikan dinilai dari tabel routing sekaligus hasil ping.
+### E. Pengujian setelah pulih
+
+**Console: Lilith.**
+
+```sh
+sh /root/demo-k12/demo.sh cek9
+```
+
+Ping Armisael harus kembali berhasil.
+
+**Console: Armisael**, periksa arah balik dan internet:
+
+```sh
+ping -c 2 -W 2 192.217.4.74
+ping -c 2 -W 2 8.8.8.8
+```
 
 ## 10. Gangguan NAT Cage di Misato dan Gendo
 
-**Tujuan soal:** menjelaskan mengapa tiga Unit Cage kehilangan internet tetapi antar-LAN tetap berjalan dan Spy tidak terpengaruh, lalu menunjukkan router yang sebenarnya menerjemahkan source.
+**Tujuan soal:** menjelaskan mengapa tiga Unit Cage kehilangan internet tetapi antar-LAN tetap berjalan dan Spy tidak terpengaruh, lalu menunjukkan titik translasi source.
 
 ### A. Kondisi awal
 
-**Console: Unit-01**, lalu **Spy**:
+**Console: Unit-01**, lalu **Spy**, masing-masing:
 
 ```sh
 sh /root/demo-k12/demo.sh cek10
 ```
 
-Ping Lilith `192.217.4.74` dan internet `8.8.8.8` harus berhasil.
+Ping Lilith dan `8.8.8.8` harus berhasil.
 
 ### B. Jalankan gangguan pada kedua router
 
-**Console: Misato**, lalu **Gendo**; jalankan blok yang sama pada kedua node:
+**Console: Misato.**
 
 ```sh
 sh /root/demo-k12/demo.sh rusak10
 sh /root/demo-k12/demo.sh cek10
 ```
 
-| Node | Rule rusak | Efek |
-| --- | --- | --- |
-| Misato | `-s 192.217.4.64/29 ! -d 192.217.0.0/16 -o eth0 -j SNAT --to-source 172.31.99.1` | Source Cage untuk tujuan luar prefix diubah ke alamat salah sebelum mencapai Gendo. |
-| Gendo | `-s 192.217.4.64/29 -o eth8 -j RETURN` sebelum MASQUERADE | Jika source Cage masih asli, rule menghentikan pemrosesan POSTROUTING sebelum MASQUERADE. |
+**Console: Gendo.**
 
-Helper membersihkan state conntrack khusus pengujian Cage supaya koneksi lama tidak menutupi efek rule baru. Rule Misato memakai `! -d prefix`, sehingga akses Cage ke Lilith tetap membawa source asli. Spy berasal dari `192.217.4.100/30`, bukan Cage, sehingga tidak cocok dengan dua rule sabotase.
+```sh
+sh /root/demo-k12/demo.sh rusak10
+sh /root/demo-k12/demo.sh cek10
+```
 
-**Console: masing-masing Unit-01, Unit-02, Unit-00**, lalu **Spy**:
+### C. Pengujian saat rusak
+
+**Console: Unit-01, Unit-02, dan Unit-00**, masing-masing:
 
 ```sh
 sh /root/demo-k12/demo.sh cek10
 ```
 
-Tiga Unit harus tetap dapat ping Lilith tetapi gagal ke `8.8.8.8`; Spy tetap dapat ping internet. Ping gagal pada tahap ini adalah gejala yang memang sedang diperagakan.
+Ping Lilith tetap berhasil, sedangkan ping `8.8.8.8` diharapkan gagal.
 
-### C. Perbaikan tahap pertama: Misato saja
+**Console: Spy.**
+
+```sh
+sh /root/demo-k12/demo.sh cek10
+```
+
+Spy harus tetap dapat mengakses internet.
+
+### D. Perbaikan pertama: Misato saja
 
 **Console: Misato.**
 
@@ -460,15 +585,31 @@ Tiga Unit harus tetap dapat ping Lilith tetapi gagal ke `8.8.8.8`; Spy tetap dap
 sh /root/demo-k12/demo.sh pulih10
 ```
 
-**Console: Gendo**, bersihkan state khusus Cage tanpa menghapus rule RETURN:
+**Console: Gendo**, bersihkan state Cage tanpa menghapus RETURN:
 
 ```sh
 GEOFRONT_FIXED_ROLE=gendo sh /root/demo-k12/geofront.sh clear-cage
 ```
 
-**Console: Unit-01**, ulangi `cek10`. Internet masih dapat gagal karena RETURN Gendo masih ada. Pada **Gendo**, `cek10` menampilkan counter RETURN yang dapat naik sekarang. Ketika SNAT salah Misato masih aktif, counter RETURN Gendo dapat tetap nol karena source sudah berubah sebelum mencapai rule tersebut; nol counter tidak berarti rule itu benar.
+### E. Pengujian tahap antara
 
-### D. Perbaikan akhir: Gendo juga
+**Console: Unit-01.**
+
+```sh
+sh /root/demo-k12/demo.sh cek10
+```
+
+Internet masih diharapkan gagal selama RETURN Gendo aktif.
+
+**Console: Gendo.**
+
+```sh
+sh /root/demo-k12/demo.sh cek10
+```
+
+Tunjukkan bahwa rule RETURN Cage masih berada sebelum MASQUERADE. Counter RETURN dapat naik setelah source Cage kembali asli.
+
+### F. Perbaikan kedua: Gendo
 
 **Console: Gendo.**
 
@@ -477,37 +618,58 @@ sh /root/demo-k12/demo.sh pulih10
 sh /root/demo-k12/demo.sh cek10
 ```
 
-Setelah kedua router pulih, SNAT salah di Misato dan RETURN di Gendo sudah hilang. MASQUERADE prefix internal menuju WAN tetap ada. Timer pemulihan dibatalkan pada masing-masing node setelah action pemulihannya berhasil.
+### G. Pengujian setelah kedua router pulih
 
-**Console: tiga Unit dan Spy**, ulangi:
+**Console: Unit-01, Unit-02, Unit-00, dan Spy**, masing-masing:
 
 ```sh
 sh /root/demo-k12/demo.sh cek10
 ```
 
-Ping antar-LAN dan internet kembali berhasil. Jika timer lima menit keburu berjalan, kondisi dapat pulih otomatis; ulangi urutan demo dari keadaan normal bila perlu menunjukkan tahap antara.
+Ping Lilith dan internet harus kembali berhasil.
 
-### E. Tunjukkan titik translasi source
+### H. Tunjukkan titik translasi source
 
-**Console: Gendo**, jalankan:
+**Console: Gendo.**
 
 ```sh
 sh /root/demo-k12/demo.sh translasi10
 ```
 
-Selama capture 20 detik berlangsung, **console Unit-01** menjalankan:
+Saat muncul pesan capture aktif, segera jalankan di **console Unit-01**:
 
 ```sh
 ping -c 3 -W 2 8.8.8.8
 ```
 
-| Sisi / output | Cara menjelaskannya |
-| --- | --- |
-| Internal Gendo `eth4`: `192.217.4.66 > 8.8.8.8` | Paket datang dari Misato dengan source asli Unit-01. |
-| WAN Gendo `eth8`: `<IP WAN Gendo> > 8.8.8.8` | Source berubah ketika paket keluar Gendo. |
-| `conntrack`: tuple asli `src=192.217.4.66 dst=8.8.8.8` | Merekam pengirim dan tujuan sebelum NAT. |
-| Tuple balasan `src=8.8.8.8 dst=<IP WAN Gendo>` | Balasan menuju alamat hasil pemetaan WAN Gendo. |
+Setelah capture 20 detik selesai, kembali ke console Gendo.
 
-**Kalimat demo:** “Di topologi internal, Misato merutekan paket tanpa menerjemahkan source. Perubahan source terjadi di Gendo pada nat/POSTROUTING melalui MASQUERADE. NAT1 dapat melakukan translasi lanjutan di luar Gendo.”
+Bandingkan:
 
-IP WAN pada demo lama adalah `192.168.122.79`, tetapi **gunakan hasil `ip -4 addr show eth8` pada saat demo sekarang**; rule tidak mengunci IP tersebut.
+- Sisi internal `eth4`: source masih `192.217.4.66`.
+- Sisi WAN `eth8`: source menjadi IP WAN Gendo saat ini.
+- Tuple conntrack: alamat asli Unit-01 dan alamat hasil pemetaan NAT.
+
+IP WAN dibaca dari keadaan saat demo; tidak harus sama dengan sesi sebelumnya.
+
+## Cek akhir
+
+Pastikan seluruh gangguan sudah dipulihkan.
+
+**Console: Shigeru.**
+
+```sh
+sh /root/demo-k12/demo.sh pulih9
+```
+
+**Console: Misato**, lalu **Gendo**, masing-masing:
+
+```sh
+sh /root/demo-k12/demo.sh pulih10
+```
+
+**Console: Unit-01 dan Spy**, masing-masing:
+
+```sh
+sh /root/demo-k12/demo.sh cek10
+```
